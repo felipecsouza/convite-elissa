@@ -51,6 +51,7 @@ header .font-1-l {
     align-items: center;
     justify-content: center;
     padding: 1.25rem;
+    padding-right: 0;
     cursor: pointer;
   }
 
