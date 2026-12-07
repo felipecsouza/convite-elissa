@@ -1,7 +1,8 @@
 /* ================= FONT 1: IMPERIAL SCRIPT ================= */
 .font-1-xxl {
   font-family: "Imperial Script", cursive;
-  font-size: 240px;
+  /* font-size: 240px; */
+  font-size: clamp(6.5rem, 2.65rem + 16.5vw, 15rem);
   font-weight: 400;
   line-height: 1;
 }

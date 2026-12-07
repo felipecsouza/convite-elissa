@@ -5,45 +5,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elissa - 15 Anos</title>
-
-  <!-- Google Fonts: Caligrafia para assinatura + Sans-serif geométrica para UI -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Imperial+Script&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/script.js" defer></script>
 </head>
 
 <body>
 
   <header>
     <div class="container">
-
       <span class="font-1-l p2">Elissa 15 anos</span>
 
-      <nav class="nav-principal">
-        <ul class="font-3-m c4">
-          <li><a href="#quando">QUANDO</a></li>
-          <li><a href="#vestimenta">O QUE VESTIR</a></li>
-          <li><a href="#onde">ONDE</a></li>
+      <nav class="nav-principal" aria-label="Navegação principal" data-menu>
+        <button type="button" class="nav-principal__btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lista" data-menu-btn>
+          <img class="nav-principal__icon-abrir" src="./img/icones/menu-hamburger.svg" alt="" width="28" height="28">
+          <img class="nav-principal__icon-fechar" src="./img/icones/menu-hamburger-fechar.svg" alt="" width="28" height="28">
+        </button>
+
+        <ul id="menu-lista" class="font-3-m c4">
+          <li><a href="#quando">Quando</a></li>
+          <li><a href="#vestimenta">O que vestir</a></li>
+          <li><a href="#onde">onde</a></li>
         </ul>
       </nav>
-
     </div>
   </header>
 
   <main>
+
+
     <section class="hero">
       <div class="hero__container container">
-        <div class="hero__infos">
-          <div class="hero__mensagem">
-            <p class="font-3-xm-b c1">Olá, Estefânia!</p>
-            <p class="font-3-xm c6">Você está convidada para participar de um momento muito especial da minha vida.</p>
-          </div>
-
-          <h1 class="hero__title font-1-xxl p1">Elissa <span class="font-3-xm-c c2">quinze anos</span></h1>
-
-          <button type="button" class="hero__cta btn font-3-m-b c13" data-abrir-rsvp>confirme sua presença</button>
+        <div class="hero__mensagem">
+          <h2 class="font-3-xm-b c1">Olá, Estefânia!</h2>
+          <p class="font-3-xm c6">Você está convidada para participar de um momento muito especial da minha vida.</p>
         </div>
 
         <div class="hero__img">
@@ -52,13 +50,20 @@
             <img src="./img/fotos/mascara-desktop.webp" alt="Máscara rendada preta com detalhes em pérolas">
           </picture>
         </div>
+
+        <h1 class="hero__title font-1-xxl p1">Elissa <span class="font-3-xm-c c2">quinze anos</span></h1>
+
+        <button type="button" class="hero__btn btn font-3-m-b c13" data-abrir-rsvp>confirme sua presença</button>
       </div>
     </section>
+
 
     <!-- ====================================== PRÓXIMAS SEÇÕES ABAIXO -->
     <section id="quando">
       <h2>contagem regressiva</h2>
     </section>
+
+
   </main>
 
 </body>
