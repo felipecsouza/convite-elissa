@@ -1,0 +1,47 @@
+/* ======================================= RESET */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+input,
+button {
+  font: inherit;
+}
+
+/* ========================================= GLOBAL */
+
+body {
+  width: 100%;
+}
+
+.container {
+  width: 75rem;
+  margin: 0 auto;
+}

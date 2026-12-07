@@ -1,0 +1,101 @@
+/* ================= FONT 1: IMPERIAL SCRIPT ================= */
+.font-1-xxl {
+  font-family: "Imperial Script", cursive;
+  font-size: 240px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.font-1-xl {
+  font-family: "Imperial Script", cursive;
+  font-size: 96px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.font-1-l {
+  font-family: "Imperial Script", cursive;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* ================= FONT 2: CORMORANT GARAMOND ================= */
+.font-2-xl {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 96px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.font-2-l {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ================= FONT 3: MONTSERRAT ================= */
+.font-3-xxm {
+  font-family: "Montserrat", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.font-3-xm {
+  font-family: "Montserrat", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.333;
+}
+
+.font-3-xm-b {
+  font-family: "Montserrat", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.333;
+}
+
+.font-3-xm-c {
+  font-family: "Montserrat", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.333;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.font-3-m {
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.font-3-m-b {
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.font-3-s {
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.714;
+}
+
+.font-3-s-b {
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.714;
+}

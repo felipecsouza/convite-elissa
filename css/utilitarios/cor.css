@@ -1,0 +1,176 @@
+:root {
+  /* Neutros */
+  --c1: #f4f4f4;
+  --c2: #ededed;
+  --c3: #dcdcdc;
+  --c4: #c5c5c5;
+  --c5: #afafaf;
+  --c6: #989898;
+  --c7: #838483;
+  --c8: #6f6f6e;
+  --c9: #5b5b5b;
+  --c10: #484848;
+  --c11: #363635;
+  --c12: #242424;
+  --c13: #131312;
+
+  /* Primárias (Dourado) */
+  --p1: #dbbe90;
+  --p2: #af9873;
+  --p3: #86724f;
+  --p4: #715a33;
+  --p5: #3e2d10;
+
+  /* Secundárias (Roxo / Ameixa) */
+  --r1: #a09bc0;
+  --r2: #7b6f95;
+  --r3: #6c4d6f;
+  --r4: #472a40;
+  --r5: #200f1c;
+}
+
+/* ================= CORES DE TEXTO ================= */
+.c1 {
+  color: var(--c1);
+}
+.c2 {
+  color: var(--c2);
+}
+.c3 {
+  color: var(--c3);
+}
+.c4 {
+  color: var(--c4);
+}
+.c5 {
+  color: var(--c5);
+}
+.c6 {
+  color: var(--c6);
+}
+.c7 {
+  color: var(--c7);
+}
+.c8 {
+  color: var(--c8);
+}
+.c9 {
+  color: var(--c9);
+}
+.c10 {
+  color: var(--c10);
+}
+.c11 {
+  color: var(--c11);
+}
+.c12 {
+  color: var(--c12);
+}
+.c13 {
+  color: var(--c13);
+}
+
+.p1 {
+  color: var(--p1);
+}
+.p2 {
+  color: var(--p2);
+}
+.p3 {
+  color: var(--p3);
+}
+.p4 {
+  color: var(--p4);
+}
+.p5 {
+  color: var(--p5);
+}
+
+.r1 {
+  color: var(--r1);
+}
+.r2 {
+  color: var(--r2);
+}
+.r3 {
+  color: var(--r3);
+}
+.r4 {
+  color: var(--r4);
+}
+.r5 {
+  color: var(--r5);
+}
+
+/* ================= CORES DE FUNDO ================= */
+.bg-c1 {
+  background-color: var(--c1);
+}
+.bg-c2 {
+  background-color: var(--c2);
+}
+.bg-c3 {
+  background-color: var(--c3);
+}
+.bg-c4 {
+  background-color: var(--c4);
+}
+.bg-c5 {
+  background-color: var(--c5);
+}
+.bg-c6 {
+  background-color: var(--c6);
+}
+.bg-c7 {
+  background-color: var(--c7);
+}
+.bg-c8 {
+  background-color: var(--c8);
+}
+.bg-c9 {
+  background-color: var(--c9);
+}
+.bg-c10 {
+  background-color: var(--c10);
+}
+.bg-c11 {
+  background-color: var(--c11);
+}
+.bg-c12 {
+  background-color: var(--c12);
+}
+.bg-c13 {
+  background-color: var(--c13);
+}
+
+.bg-p1 {
+  background-color: var(--p1);
+}
+.bg-p2 {
+  background-color: var(--p2);
+}
+.bg-p3 {
+  background-color: var(--p3);
+}
+.bg-p4 {
+  background-color: var(--p4);
+}
+.bg-p5 {
+  background-color: var(--p5);
+}
+
+.bg-r1 {
+  background-color: var(--r1);
+}
+.bg-r2 {
+  background-color: var(--r2);
+}
+.bg-r3 {
+  background-color: var(--r3);
+}
+.bg-r4 {
+  background-color: var(--r4);
+}
+.bg-r5 {
+  background-color: var(--r5);
+}

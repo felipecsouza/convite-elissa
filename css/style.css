@@ -1,0 +1,12 @@
+/* ==================================== GLOBAL e RESETS */
+@import url(./global/global.css);
+
+/* ====================================== COMPONENTES */
+@import url(./header/header.css);
+
+/* ================================= MAIN */
+@import url(./main/main.css);
+
+/* ========================================== UTILITÁRIOS */
+@import url(./utilitarios/tipografia.css);
+@import url(./utilitarios/cor.css);

@@ -1,0 +1,55 @@
+main {
+  overflow-x: clip;
+}
+
+.hero {
+  display: grid;
+  padding-top: 5rem;
+  min-height: 100dvh;
+  background-color: #200f1c;
+  background-image: radial-gradient(
+    circle at 90% 10%,
+    rgba(73, 29, 53, 0.85) 0%,
+    rgba(48, 23, 44, 0.45) 71%,
+    rgba(23, 18, 31, 0) 90%
+  );
+}
+
+.main__container {
+  display: grid;
+  grid-template-columns: 5fr 8fr;
+  height: 100%;
+  align-items: center;
+}
+
+.main__infos {
+  margin-right: -120px;
+  z-index: 1;
+}
+
+.main__mensagem {
+  margin-left: 6.5625rem;
+}
+
+.main__mensagem p {
+  max-width: 25ch;
+  margin-bottom: 40px;
+}
+
+h1 {
+  display: grid;
+  justify-content: start;
+  justify-items: center;
+}
+
+.main__img {
+  margin-left: -60px;
+  min-width: 0;
+}
+
+.main__img img {
+  max-width: none;
+  width: 70vw;
+  min-width: 720px;
+  height: auto;
+}
