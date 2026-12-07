@@ -1,7 +1,3 @@
-main {
-  overflow-x: clip;
-}
-
 .hero {
   display: grid;
   padding-top: 5rem;
@@ -15,39 +11,45 @@ main {
   );
 }
 
-.main__container {
+.hero__container {
   display: grid;
   grid-template-columns: 5fr 8fr;
   height: 100%;
   align-items: center;
 }
 
-.main__infos {
+.hero__infos {
   margin-right: -120px;
   z-index: 1;
-}
-
-.main__mensagem {
-  margin-left: 6.5625rem;
-}
-
-.main__mensagem p {
-  max-width: 25ch;
-  margin-bottom: 40px;
-}
-
-h1 {
   display: grid;
-  justify-content: start;
   justify-items: center;
 }
 
-.main__img {
+.hero__mensagem {
+  margin-left: 6.5625rem;
+  margin-bottom: 40px;
+}
+
+.hero__mensagem p {
+  max-width: 25ch;
+}
+.hero__mensagem p:first-child {
+  margin-bottom: 1.5rem;
+}
+
+.hero__title {
+  display: grid;
+  justify-content: start;
+  justify-items: center;
+  margin-bottom: 5rem;
+}
+
+.hero__img {
   margin-left: -60px;
   min-width: 0;
 }
 
-.main__img img {
+.hero__img img {
   max-width: none;
   width: 70vw;
   min-width: 720px;

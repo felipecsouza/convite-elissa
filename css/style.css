@@ -5,8 +5,9 @@
 @import url(./header/header.css);
 
 /* ================================= MAIN */
-@import url(./main/main.css);
+@import url(./hero/hero.css);
 
 /* ========================================== UTILITÁRIOS */
 @import url(./utilitarios/tipografia.css);
 @import url(./utilitarios/cor.css);
+@import url(./utilitarios/componentes.css);

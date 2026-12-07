@@ -34,28 +34,31 @@
 
   <main>
     <section class="hero">
-      <div class="main__container container">
-        <div class="main__infos">
-          <div class="main__mensagem">
+      <div class="hero__container container">
+        <div class="hero__infos">
+          <div class="hero__mensagem">
             <p class="font-3-xm-b c1">Olá, Estefânia!</p>
             <p class="font-3-xm c6">Você está convidada para participar de um momento muito especial da minha vida.</p>
           </div>
 
-          <h1 class="font-1-xxl p1">Elissa <span class="font-3-xm-c c2">quinze anos</span></h1>
+          <h1 class="hero__title font-1-xxl p1">Elissa <span class="font-3-xm-c c2">quinze anos</span></h1>
+
+          <button type="button" class="hero__cta btn font-3-m-b c13" data-abrir-rsvp>confirme sua presença</button>
         </div>
 
-        <div class="main__img">
-          <img src="./img/fotos/mascara-desktop.webp" alt="Máscara rendada preta">
+        <div class="hero__img">
+          <picture>
+            <source media="(max-width: 850px)" srcset="./img/fotos/mascara-mobile.webp">
+            <img src="./img/fotos/mascara-desktop.webp" alt="Máscara rendada preta com detalhes em pérolas">
+          </picture>
         </div>
-
       </div>
     </section>
 
     <!-- ====================================== PRÓXIMAS SEÇÕES ABAIXO -->
-    <section>
+    <section id="quando">
       <h2>contagem regressiva</h2>
     </section>
-
   </main>
 
 </body>
