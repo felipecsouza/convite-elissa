@@ -6,7 +6,7 @@ header {
   z-index: 100;
   background-color: rgba(32, 15, 28, 0);
   transition: background-color 0.3s ease;
-  border-bottom: 1px solid var(--p2);
+  border-bottom: 1px solid var(--p4);
 }
 
 header.scrolled {
@@ -86,7 +86,7 @@ header .font-1-l {
     align-items: center;
     gap: 0.625rem;
     background-color: #200f1c;
-    border-bottom: 1px solid var(--p2);
+    border-bottom: 1px solid var(--p4);
     padding-top: 2rem;
     padding-bottom: 2rem;
     opacity: 0;

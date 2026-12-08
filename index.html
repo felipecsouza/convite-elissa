@@ -87,7 +87,7 @@
         </div>
 
         <div class="quando__btns grid">
-          <button type="button" class="btn font-3-m-b c13" data-abrir-rsvp data-cta-segundo>confirme sua presença</button>
+          <button type="button" class="btn" data-abrir-rsvp data-cta-segundo>confirme sua presença</button>
 
           <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=15+Anos+da+Elissa&dates=20270116T230000Z/20270117T040000Z&details=Celebra%C3%A7%C3%A3o+dos+15+anos+da+Elissa.&location=R.+Frederico+de+Menezes,+30+-+Campo+Grande,+RJ" target="_blank" rel="noopener noreferrer" class="btn secundario font-3-m">
             Salve na agenda
@@ -99,7 +99,35 @@
 
     </section>
 
-    <section id="vestimenta" class="bg-r5"></section>
+    <section id="vestimenta" class="bg-r5">
+      <div class="vestimenta__container container">
+        <div class="vestimenta__content grid">
+          <h2 class="vestimenta__titulo font-2-l c1">o que vestir?</h2>
+          <h3 class="vestimenta__subtitulo font-3-xm-c c4">sport fino, cores escuras e máscara</h3>
+          <div class="vestimenta__btns">
+            <button type="button" class="vestimenta__btn btn" data-vestimenta-btn="elas" aria-pressed="true">elas</button>
+            <button type="button" class="vestimenta__btn btn secundario" data-vestimenta-btn="eles" aria-pressed="false">eles</button>
+          </div>
+
+          <p class="vestimenta__paragrafo font-3-xm c1" data-vestimenta-texto="elas">Vestidos, macacões sociais ou conjuntos elegantes.</p>
+          <p class="vestimenta__paragrafo font-3-xm c1" data-vestimenta-texto="eles" hidden>Calça escura (sarja ou alfaiataria), camisa e blazer (gravata é opcional).</p>
+
+          <p class="vestimenta__nota font-3-s c4">
+            <span class="font-3-s-b">Atenção:</span> Não utilizar as cores vermelha e dourada, pois são de uso exclusivo da debutante. Evitar o uso de jeans claros, camisetas, bonés e tênis esportivos.
+          </p>
+        </div>
+
+        <div class="vestimenta__img">
+          <picture>
+            <source media="(max-width: 850px)" srcset="./img/fotos/elas-mobile.webp" data-vestimenta-source>
+            <img src="./img/fotos/elas-desktop.webp" alt="Sugestão de traje esporte fino escuro feminino com máscara" loading="lazy" decoding="async" data-vestimenta-img>
+          </picture>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="onde" class="bg-r5"></section>
 
 
   </main>

@@ -33,7 +33,7 @@ function initSetaHero() {
   const iniciarAnimacao = () => {
     setTimeout(() => {
       setaHero.classList.add("animar");
-    }, 500);
+    }, 800);
   };
 
   if (document.readyState === "complete") {
@@ -279,3 +279,92 @@ function initScrollSuave() {
 }
 
 initScrollSuave();
+
+// ============================================== LINHA SUPERIOR DE VESTIMENTA
+function initLinhaVestimenta() {
+  const secaoVestimenta = document.querySelector("#vestimenta");
+
+  if (!secaoVestimenta) return;
+
+  const observerEntrada = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          secaoVestimenta.classList.add("animar");
+        }
+      });
+    },
+    {
+      rootMargin: "0px 0px -100px 0px",
+      threshold: 0,
+    },
+  );
+
+  const observerReset = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
+          secaoVestimenta.classList.remove("animar");
+        }
+      });
+    },
+    {
+      threshold: 0,
+    },
+  );
+
+  observerEntrada.observe(secaoVestimenta);
+  observerReset.observe(secaoVestimenta);
+}
+
+initLinhaVestimenta();
+
+// ============================================== ALTERNAR VESTIMENTA (ELAS / ELES)
+function initVestimenta() {
+  const botoes = document.querySelectorAll("[data-vestimenta-btn]");
+  const textos = document.querySelectorAll("[data-vestimenta-texto]");
+  const sourceMobile = document.querySelector("[data-vestimenta-source]");
+  const imgDesktop = document.querySelector("[data-vestimenta-img]");
+
+  if (!botoes.length || !textos.length || !sourceMobile || !imgDesktop) return;
+
+  const dados = {
+    elas: {
+      mobile: "./img/fotos/elas-mobile.webp",
+      desktop: "./img/fotos/elas-desktop.webp",
+      alt: "Sugestão de traje esporte fino escuro feminino com máscara",
+    },
+    eles: {
+      mobile: "./img/fotos/eles-mobile.webp",
+      desktop: "./img/fotos/eles-desktop.webp",
+      alt: "Sugestão de traje esporte fino escuro masculino com máscara",
+    },
+  };
+
+  let generoAtivo = "elas";
+
+  botoes.forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const genero = botao.dataset.vestimentaBtn;
+      if (!dados[genero] || genero === generoAtivo) return;
+
+      generoAtivo = genero;
+
+      botoes.forEach((btn) => {
+        const ativo = btn.dataset.vestimentaBtn === genero;
+        btn.classList.toggle("secundario", !ativo);
+        btn.setAttribute("aria-pressed", String(ativo));
+      });
+
+      textos.forEach((texto) => {
+        texto.hidden = texto.dataset.vestimentaTexto !== genero;
+      });
+
+      sourceMobile.srcset = dados[genero].mobile;
+      imgDesktop.src = dados[genero].desktop;
+      imgDesktop.alt = dados[genero].alt;
+    });
+  });
+}
+
+initVestimenta();

@@ -10,6 +10,9 @@
 /* ====================================== QUANDO */
 @import url(./quando/quando.css);
 
+/* =========================================== ONDE */
+@import url(./onde/onde.css);
+
 /* ==================================== VESTIMENTA */
 @import url(./vestimenta/vestimenta.css);
 
