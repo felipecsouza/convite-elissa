@@ -70,9 +70,109 @@
   margin-bottom: 5rem;
 }
 
-.hero__btn {
-  align-self: start;
+@property --angulo-borda {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
+
+/* ================================================= HERO SETA */
+.hero__seta {
+  grid-column: 1;
+  z-index: 1;
+  justify-self: center;
+  align-self: start;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s,
+    transform 0.3s ease;
+}
+
+.hero__seta.seta-oculta {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hero__seta:focus-visible {
+  outline: 1px solid var(--c4);
+  outline-offset: 6px;
+}
+
+@media (hover: hover) {
+  .hero__seta:hover {
+    transform: scale(1.05);
+  }
+}
+
+.hero__seta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1px;
+  background: conic-gradient(var(--p1) var(--angulo-borda), transparent 0);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.hero__seta.animar::before {
+  animation: desenharBorda 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.hero__seta img {
+  opacity: 0;
+  transform: translate3d(0, -50px, 0);
+  will-change: transform, opacity;
+}
+
+.hero__seta.animar img {
+  animation: revelarSeta 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+@keyframes desenharBorda {
+  to {
+    --angulo-borda: 360deg;
+  }
+}
+
+@keyframes revelarSeta {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__seta::before {
+    --angulo-borda: 360deg;
+    animation: none !important;
+  }
+
+  .hero__seta img {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+    animation: none !important;
+  }
+}
+
+/* ============================================== IMG HERO */
 
 .hero__img {
   grid-column: 2;

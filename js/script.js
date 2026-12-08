@@ -23,28 +23,40 @@ if (nav && btnMenu) {
   });
 }
 
-// ============================================== CONTROLE DE VISIBILIDADE DOS CTAS
-function initControleCtas() {
-  const ctaPrimeiro = document.querySelector("[data-cta-primeiro]");
-  const ctaSegundo = document.querySelector("[data-cta-segundo]");
+// ============================================== SETA DA HERO (REVEAL + VISIBILIDADE)
+function initSetaHero() {
+  const setaHero = document.querySelector("[data-hero-seta]");
+  const ctaQuando = document.querySelector("#quando [data-abrir-rsvp]");
 
-  if (!ctaPrimeiro || !ctaSegundo) return;
+  if (!setaHero) return;
+
+  const iniciarAnimacao = () => {
+    setTimeout(() => {
+      setaHero.classList.add("animar");
+    }, 500);
+  };
+
+  if (document.readyState === "complete") {
+    iniciarAnimacao();
+  } else {
+    window.addEventListener("load", iniciarAnimacao, { once: true });
+  }
+
+  if (!ctaQuando) return;
 
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        const segundoVisivel = entry.isIntersecting;
-        ctaPrimeiro.classList.toggle("cta-oculto", segundoVisivel);
-        ctaPrimeiro.inert = segundoVisivel;
+        setaHero.classList.toggle("seta-oculta", entry.isIntersecting);
       });
     },
-    { threshold: 0.1 },
+    { threshold: 0.2 },
   );
 
-  observer.observe(ctaSegundo);
+  observer.observe(ctaQuando);
 }
 
-initControleCtas();
+initSetaHero();
 
 // ============================================== PARALLAX DA HERO
 function initParallax() {
@@ -164,7 +176,7 @@ function initMarcaHeader() {
 
   if (!header || !tituloHero) return;
 
-  const marcaHeader = header.querySelector(".container > span");
+  const marcaHeader = header.querySelector(".container > a");
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -174,6 +186,7 @@ function initMarcaHeader() {
 
         if (marcaHeader) {
           marcaHeader.setAttribute("aria-hidden", String(!h1SaindoDaTela));
+          marcaHeader.inert = !h1SaindoDaTela;
         }
       });
     },
@@ -187,3 +200,82 @@ function initMarcaHeader() {
 }
 
 initMarcaHeader();
+
+// ============================================== SCROLL SUAVE NOS LINKS INTERNOS
+function initScrollSuave() {
+  const linksInternos = document.querySelectorAll('a[href^="#"]');
+  const header = document.querySelector("header");
+  const reduzirMovimento = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (!linksInternos.length) return;
+
+  const duracao = 1400; // Tempo em milissegundos (aumente para deixar mais lento)
+  let animacaoId = null;
+
+  // Curva easeInOutCubic: começa devagar, ganha embalo e freia suave no destino
+  const easeInOutCubic = (t) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  const cancelarAnimacao = () => {
+    if (animacaoId) {
+      window.cancelAnimationFrame(animacaoId);
+      animacaoId = null;
+    }
+  };
+
+  window.addEventListener("wheel", cancelarAnimacao, { passive: true });
+  window.addEventListener("touchstart", cancelarAnimacao, { passive: true });
+
+  linksInternos.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const href = link.getAttribute("href");
+      if (!href) return;
+
+      const irParaTopo = href === "#" || href === "#top";
+      const destino = irParaTopo ? null : document.querySelector(href);
+
+      if (!irParaTopo && !destino) return;
+
+      event.preventDefault();
+      cancelarAnimacao();
+
+      const alturaHeader = header ? header.offsetHeight : 0;
+      const posicaoInicial = window.scrollY;
+      const posicaoFinal = irParaTopo
+        ? 0
+        : destino.getBoundingClientRect().top + window.scrollY - alturaHeader;
+      const distancia = posicaoFinal - posicaoInicial;
+
+      if (reduzirMovimento) {
+        window.scrollTo(0, posicaoFinal);
+        return;
+      }
+
+      let inicio = null;
+
+      const animarScroll = (tempoAtual) => {
+        if (!inicio) inicio = tempoAtual;
+        const tempoDecorrido = tempoAtual - inicio;
+        const progresso = Math.min(tempoDecorrido / duracao, 1);
+        const avanco = easeInOutCubic(progresso);
+
+        window.scrollTo({
+          top: posicaoInicial + distancia * avanco,
+          behavior: "instant",
+        });
+
+        if (progresso < 1) {
+          animacaoId = window.requestAnimationFrame(animarScroll);
+        } else {
+          animacaoId = null;
+        }
+      };
+
+      animacaoId = window.requestAnimationFrame(animarScroll);
+    });
+  });
+}
+
+initScrollSuave();

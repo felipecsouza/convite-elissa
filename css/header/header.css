@@ -21,15 +21,20 @@ header .container {
   padding-top: 2rem;
 }
 
-header .container > span {
+header .container > a {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
 }
 
-header.mostrar-marca .container > span {
+header.mostrar-marca .container > a {
   opacity: 1;
   pointer-events: auto;
+}
+
+header .container > a:focus-visible {
+  outline: 1px solid var(--c4);
+  outline-offset: 6px;
 }
 
 header .font-1-l {
