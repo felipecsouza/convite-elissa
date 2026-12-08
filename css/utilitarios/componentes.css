@@ -1,24 +1,77 @@
+/* ============================================== BOTÃO */
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
   padding-top: 1.125rem;
   padding-bottom: 1.125rem;
   padding-left: 2.5rem;
   padding-right: 2.5rem;
   background-color: var(--p2);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:
     background-color 0.3s ease,
     border-color 0.3s ease,
-    transform 0.3s ease;
+    box-shadow 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    visibility 0.3s;
 }
 
-.btn:hover {
-  background-color: var(--p1);
-  transform: translateY(-2px);
+.btn.cta-oculto {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.btn img {
+  flex-shrink: 0;
+}
+
+.btn.secundario {
+  background-color: transparent;
+  color: var(--p2);
+  box-shadow: inset 0 0 0 1px var(--p2);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    background-color: var(--p1);
+    transform: translateY(-2px);
+  }
+
+  .btn.secundario:hover {
+    background-color: var(--r5);
+    color: var(--p1);
+    box-shadow: inset 0 0 0 1px var(--p1);
+  }
 }
 
 .btn:focus-visible {
   outline: 1px solid var(--c4);
   outline-offset: 6px;
+}
+
+@media (max-width: 850px) {
+  .btn {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    grid-column: auto;
+    grid-row: auto;
+    align-self: auto;
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .btn {
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
 }

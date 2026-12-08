@@ -28,6 +28,7 @@
   font-weight: 400;
   line-height: 1;
   text-transform: uppercase;
+  font-size: clamp(2.75rem, 1.27rem + 6.3vw, 6rem);
 }
 
 .font-2-l {
@@ -44,6 +45,7 @@
   font-size: 32px;
   font-weight: 400;
   line-height: 1;
+  font-size: clamp(1.125rem, 0.73rem + 1.7vw, 2rem);
 }
 
 .font-3-xm {
@@ -67,6 +69,7 @@
   line-height: 1.333;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  font-size: clamp(1rem, 0.77rem + 0.97vw, 1.5rem);
 }
 
 .font-3-m {

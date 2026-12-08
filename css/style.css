@@ -4,8 +4,14 @@
 /* ====================================== COMPONENTES */
 @import url(./header/header.css);
 
-/* ================================= MAIN */
+/* ================================= HERO */
 @import url(./hero/hero.css);
+
+/* ====================================== QUANDO */
+@import url(./quando/quando.css);
+
+/* ==================================== VESTIMENTA */
+@import url(./vestimenta/vestimenta.css);
 
 /* ========================================== UTILITÁRIOS */
 @import url(./utilitarios/tipografia.css);

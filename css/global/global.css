@@ -65,3 +65,13 @@ main {
   padding-right: 1.25rem;
   padding-left: 1.25rem;
 }
+
+.grid {
+  display: grid;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

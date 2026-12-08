@@ -44,7 +44,7 @@
           <p class="font-3-xm c6">Você está convidada para participar de um momento muito especial da minha vida.</p>
         </div>
 
-        <div class="hero__img">
+        <div class="hero__img" data-parallax>
           <picture>
             <source media="(max-width: 850px)" srcset="./img/fotos/mascara-mobile.webp">
             <img src="./img/fotos/mascara-desktop.webp" alt="Máscara rendada preta com detalhes em pérolas">
@@ -53,15 +53,51 @@
 
         <h1 class="hero__title font-1-xxl p1">Elissa <span class="font-3-xm-c c2">quinze anos</span></h1>
 
-        <button type="button" class="hero__btn btn font-3-m-b c13" data-abrir-rsvp>confirme sua presença</button>
+        <button type="button" class="hero__btn btn font-3-m-b c13" data-abrir-rsvp data-cta-primeiro>confirme sua presença</button>
       </div>
     </section>
 
 
-    <!-- ====================================== PRÓXIMAS SEÇÕES ABAIXO -->
-    <section id="quando">
-      <h2>contagem regressiva</h2>
+    <section id="quando" class="bg-r5">
+
+      <div class="quando__container container">
+
+        <p class="quando__data font-3-xxm c4">
+          <img src="./img/icones/icone-relogio.svg" alt="" width="24" height="24">
+          <time datetime="2027-01-16T20:00-03:00">16 de Janeiro, a partir das 20h</time>
+        </p>
+
+        <span class="font-2-xl c2">falta pouco</span>
+
+        <div class="quando__contador font-3-xm-c c4" role="timer" aria-label="Contagem regressiva para a festa">
+          <div class="quando__item">
+            <span data-dias>47</span> dias
+          </div>
+          <div class="quando__item">
+            <span data-horas>05</span> horas
+          </div>
+          <div class="quando__item">
+            <span data-minutos>13</span> minutos
+          </div>
+          <div class="quando__item">
+            <span data-segundos>17</span> segundos
+          </div>
+        </div>
+
+        <div class="quando__btns grid">
+          <button type="button" class="btn font-3-m-b c13" data-abrir-rsvp data-cta-segundo>confirme sua presença</button>
+
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=15+Anos+da+Elissa&dates=20270116T230000Z/20270117T040000Z&details=Celebra%C3%A7%C3%A3o+dos+15+anos+da+Elissa.&location=R.+Frederico+de+Menezes,+30+-+Campo+Grande,+RJ" target="_blank" rel="noopener noreferrer" class="btn secundario font-3-m">
+            Salve na agenda
+            <img src="./img/icones/icone-agenda.svg" alt="" width="20" height="20">
+          </a>
+        </div>
+
+      </div>
+
     </section>
+
+    <section id="vestimenta" class="bg-r5"></section>
 
 
   </main>

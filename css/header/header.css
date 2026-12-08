@@ -1,10 +1,16 @@
 header {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 10;
+  z-index: 100;
+  background-color: rgba(32, 15, 28, 0);
+  transition: background-color 0.3s ease;
   border-bottom: 1px solid var(--p2);
+}
+
+header.scrolled {
+  background-color: var(--r5);
 }
 
 header .container {
@@ -13,6 +19,17 @@ header .container {
   align-items: center;
   padding-bottom: 2rem;
   padding-top: 2rem;
+}
+
+header .container > span {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+header.mostrar-marca .container > span {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 header .font-1-l {
