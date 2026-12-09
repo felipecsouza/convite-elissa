@@ -104,7 +104,7 @@
         <div class="vestimenta__content grid">
           <h2 class="vestimenta__titulo font-2-l c1">o que vestir?</h2>
           <h3 class="vestimenta__subtitulo font-3-xm-c c4">sport fino, cores escuras e máscara</h3>
-          <div class="vestimenta__btns">
+          <div class="vestimenta__btns grid">
             <button type="button" class="vestimenta__btn btn" data-vestimenta-btn="elas" aria-pressed="true">elas</button>
             <button type="button" class="vestimenta__btn btn secundario" data-vestimenta-btn="eles" aria-pressed="false">eles</button>
           </div>
@@ -127,7 +127,34 @@
       </div>
     </section>
 
-    <section id="onde" class="bg-r5"></section>
+    <section id="onde" class="bg-r5">
+
+      <div class="onde__container container grid">
+        <div class="onde__mapa-google">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d918.976387437669!2d-43.5858789766467!3d-22.879947198662133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9be3bc303174d7%3A0xc7795f59e476efdb!2sEspa%C3%A7o%20Garden!5e0!3m2!1spt-BR!2sbr!4v1796824754465!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+
+        <div class="onde__endereco bg-c12">
+          <h2 class="onde__titulo font-2-l c2">onde?</h2>
+
+          <div class="onde__paragrafo onde__salao">
+            <img src="./img/icones/icone-salao.svg" alt="">
+            <p class="font-3-xm c3"><span class="c6">Salão de Festas</span>Espaço Garden</p>
+          </div>
+
+          <div class="onde__paragrafo onde__rua">
+            <img src=" ./img/icones/icone-local.svg" alt="">
+            <p class="font-3-xm c3">R. Frederico de Menezes, 30<span class="c6">Campo Grande, RJ</span></p>
+
+          </div>
+
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Espa%C3%A7o+Garden%2C+R.+Frederico+de+Menezes%2C+30+-+Campo+Grande%2C+Rio+de+Janeiro+-+RJ" target="_blank" rel="noopener noreferrer" class="btn">
+            obter rota
+          </a>
+        </div>
+      </div>
+
+    </section>
 
 
   </main>

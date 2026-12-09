@@ -37,6 +37,7 @@
   font-weight: 400;
   line-height: 1;
   text-transform: uppercase;
+  font-size: clamp(2.5rem, 1.75rem + 3vw, 4rem);
 }
 
 /* ================= FONT 3: MONTSERRAT ================= */
@@ -53,6 +54,7 @@
   font-size: 24px;
   font-weight: 400;
   line-height: 1.333;
+  font-size: clamp(1.125rem, 0.9375rem + 0.75vw, 1.5rem);
 }
 
 .font-3-xm-b {
@@ -95,6 +97,7 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 1.714;
+  font-size: clamp(0.625rem, 0.5rem + 0.5vw, 0.875rem);
 }
 
 .font-3-s-b {
@@ -102,4 +105,5 @@
   font-size: 14px;
   font-weight: 700;
   line-height: 1.714;
+  font-size: clamp(0.625rem, 0.5rem + 0.5vw, 0.875rem);
 }
