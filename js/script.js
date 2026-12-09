@@ -368,3 +368,87 @@ function initVestimenta() {
 }
 
 initVestimenta();
+
+// ============================================== CONTAGEM REGRESSIVA
+function initContador() {
+  const contador = document.querySelector("[data-countdown]");
+  if (!contador) return;
+
+  const unidades = {
+    dias: {
+      valor: contador.querySelector("[data-dias]"),
+      texto: contador.querySelector("[data-dias-texto]"),
+      singular: "dia",
+      plural: "dias",
+    },
+    horas: {
+      valor: contador.querySelector("[data-horas]"),
+      texto: contador.querySelector("[data-horas-texto]"),
+      singular: "hora",
+      plural: "horas",
+    },
+    minutos: {
+      valor: contador.querySelector("[data-minutos]"),
+      texto: contador.querySelector("[data-minutos-texto]"),
+      singular: "minuto",
+      plural: "minutos",
+    },
+    segundos: {
+      valor: contador.querySelector("[data-segundos]"),
+      texto: contador.querySelector("[data-segundos-texto]"),
+      singular: "segundo",
+      plural: "segundos",
+    },
+  };
+
+  const dataEvento = new Date(contador.dataset.countdown).getTime();
+  if (Number.isNaN(dataEvento)) return;
+
+  let intervalo;
+
+  function renderizarUnidade({ valor, texto, singular, plural }, numero) {
+    if (!valor) return;
+    valor.textContent = String(numero).padStart(2, "0");
+
+    if (texto) {
+      const rotulo = numero === 1 ? singular : plural;
+      if (texto.textContent !== rotulo) {
+        texto.textContent = rotulo;
+      }
+    }
+  }
+
+  function atualizarContador() {
+    const diferenca = dataEvento - Date.now();
+
+    if (diferenca <= 0) {
+      renderizarUnidade(unidades.dias, 0);
+      renderizarUnidade(unidades.horas, 0);
+      renderizarUnidade(unidades.minutos, 0);
+      renderizarUnidade(unidades.segundos, 0);
+      clearInterval(intervalo);
+      return;
+    }
+
+    const segundo = 1000;
+    const minuto = segundo * 60;
+    const hora = minuto * 60;
+    const dia = hora * 24;
+
+    renderizarUnidade(unidades.dias, Math.floor(diferenca / dia));
+    renderizarUnidade(unidades.horas, Math.floor((diferenca % dia) / hora));
+    renderizarUnidade(
+      unidades.minutos,
+      Math.floor((diferenca % hora) / minuto),
+    );
+    renderizarUnidade(
+      unidades.segundos,
+      Math.floor((diferenca % minuto) / segundo),
+    );
+  }
+
+  atualizarContador();
+  intervalo = setInterval(atualizarContador, 1000);
+}
+
+initContador();

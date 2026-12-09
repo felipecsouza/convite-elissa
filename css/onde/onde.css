@@ -50,7 +50,7 @@
 
   .onde__container {
     grid-template-columns: 1fr;
-    padding-top: 3.75rem;
+    padding-top: 120px;
     padding-bottom: 0;
   }
 

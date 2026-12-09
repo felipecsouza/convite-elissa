@@ -10,11 +10,14 @@
 /* ====================================== QUANDO */
 @import url(./quando/quando.css);
 
+/* ==================================== VESTIMENTA */
+@import url(./vestimenta/vestimenta.css);
+
 /* =========================================== ONDE */
 @import url(./onde/onde.css);
 
-/* ==================================== VESTIMENTA */
-@import url(./vestimenta/vestimenta.css);
+/* =========================================== FOOTER */
+@import url(./footer/footer.css);
 
 /* ========================================== UTILITÁRIOS */
 @import url(./utilitarios/tipografia.css);

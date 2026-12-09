@@ -174,3 +174,14 @@
 .bg-r5 {
   background-color: var(--r5);
 }
+
+/* ================================================ DEGRADE BACKGROUND */
+.bg-degrade {
+  background-color: #200f1c;
+  background-image: radial-gradient(
+    50% 80% at 50% 100%,
+    rgba(73, 29, 53, 0.85) 0%,
+    rgba(48, 23, 44, 0.45) 71%,
+    rgba(23, 18, 31, 0) 100%
+  );
+}

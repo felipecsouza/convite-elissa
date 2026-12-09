@@ -33,6 +33,34 @@
   margin-bottom: 4rem;
 }
 
+.quando__contador span {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-dias-texto],
+[data-horas-texto],
+[data-minutos-texto],
+[data-segundos-texto] {
+  display: inline-block;
+  text-align: left;
+}
+
+[data-dias-texto] {
+  min-width: 4ch;
+}
+
+[data-horas-texto] {
+  min-width: 6ch;
+}
+
+[data-minutos-texto] {
+  min-width: 8ch;
+}
+
+[data-segundos-texto] {
+  min-width: 9ch;
+}
+
 .quando__item:not(:last-child)::after {
   content: "|";
   margin-left: 0.2rem;

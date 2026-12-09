@@ -90,6 +90,14 @@
     object-position: top center;
     justify-self: center;
   }
+
+  .vestimenta__img img[src*="elas-"] {
+    translate: 55px 0; /* ajuste os pixels conforme necessário */
+  }
+
+  .vestimenta__img img[src*="eles-"] {
+    translate: 40px 0; /* ajuste os pixels conforme necessário */
+  }
 }
 
 .vestimenta__paragrafo {

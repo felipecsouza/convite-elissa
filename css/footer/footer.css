@@ -1,0 +1,15 @@
+.footer__container {
+  padding-top: 10rem;
+  padding-bottom: 10rem;
+  justify-items: center;
+}
+
+.footer__titulo {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.footer__paragrafo {
+  text-align: center;
+  margin-bottom: 2rem;
+}
