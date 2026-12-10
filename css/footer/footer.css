@@ -2,6 +2,8 @@
   padding-top: 10rem;
   padding-bottom: 10rem;
   justify-items: center;
+  align-content: center;
+  min-height: 100dvh;
 }
 
 .footer__titulo {

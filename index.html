@@ -15,33 +15,32 @@
 
 <body>
 
-  <header>
-    <div class="container">
-      <a href="#top" class="font-1-l p2">Elissa 15 anos</a>
-
-      <nav class="nav-principal" aria-label="Navegação principal" data-menu>
-        <button type="button" class="nav-principal__btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lista" data-menu-btn>
-          <img class="nav-principal__icon-abrir" src="./img/icones/menu-hamburger.svg" alt="" width="28" height="28">
-          <img class="nav-principal__icon-fechar" src="./img/icones/menu-hamburger-fechar.svg" alt="" width="28" height="28">
-        </button>
-
-        <ul id="menu-lista" class="font-3-m c4">
-          <li><a href="#quando">Quando</a></li>
-          <li><a href="#vestimenta">O que vestir</a></li>
-          <li><a href="#onde">onde</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
   <main>
 
+    <header>
+      <div class="container">
+        <a href="#top" class="font-1-l p2">Elissa 15 anos</a>
 
-    <section class="hero">
+        <nav class="nav-principal" aria-label="Navegação principal" data-menu>
+          <button type="button" class="nav-principal__btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lista" data-menu-btn>
+            <img class="nav-principal__icon-abrir" src="./img/icones/menu-hamburger.svg" alt="" width="28" height="28">
+            <img class="nav-principal__icon-fechar" src="./img/icones/menu-hamburger-fechar.svg" alt="" width="28" height="28">
+          </button>
+
+          <ul id="menu-lista" class="font-3-m c4">
+            <li><a href="#quando">Quando</a></li>
+            <li><a href="#vestimenta">O que vestir</a></li>
+            <li><a href="#onde">onde</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section id="hero" class="hero">
       <div class="hero__container container">
         <div class="hero__mensagem">
-          <h2 class="font-3-xm-b c1">Olá, Estefânia!</h2>
-          <p class="font-3-xm c6">Você está convidada para participar de um momento muito especial da minha vida.</p>
+          <h2 class="hero__convidado font-3-xm-b c1">Olá, Estefânia!</h2>
+          <p class="hero__convite font-3-xm c6">Você está convidada para participar de um momento muito especial da minha vida.</p>
         </div>
 
         <div class="hero__img" data-parallax>
@@ -60,6 +59,7 @@
     </section>
 
     <div class="bg-degrade">
+
       <section id="quando">
 
         <div class="quando__container container">
@@ -100,31 +100,39 @@
       </section>
 
       <section id="vestimenta">
-        <div class="vestimenta__container container">
-          <div class="vestimenta__content grid">
-            <h2 class="vestimenta__titulo font-2-l c1">o que vestir?</h2>
-            <h3 class="vestimenta__subtitulo font-3-xm-c c4">sport fino, cores escuras e máscara</h3>
-            <div class="vestimenta__btns grid">
-              <button type="button" class="vestimenta__btn btn" data-vestimenta-btn="elas" aria-pressed="true">elas</button>
-              <button type="button" class="vestimenta__btn btn secundario" data-vestimenta-btn="eles" aria-pressed="false">eles</button>
+        <div class="vestimenta__barra">
+          <div class="vestimenta__container container">
+
+            <div class="vestimenta__content grid">
+              <h2 class="vestimenta__titulo font-2-l c1">o que vestir?</h2>
+              <h3 class="vestimenta__subtitulo font-3-xm-c c4">sport fino, cores escuras e máscara</h3>
+              <div class="vestimenta__btns grid">
+                <button type="button" class="vestimenta__btn btn" data-vestimenta-btn="elas" aria-pressed="true">elas</button>
+                <button type="button" class="vestimenta__btn btn secundario" data-vestimenta-btn="eles" aria-pressed="false">eles</button>
+              </div>
+
+              <p class="vestimenta__paragrafo font-3-xm c1" data-vestimenta-texto="elas">Vestidos, macacões sociais ou conjuntos elegantes.</p>
+              <p class="vestimenta__paragrafo font-3-xm c1" data-vestimenta-texto="eles" hidden>Calça escura (sarja ou alfaiataria), camisa e blazer (gravata é opcional).</p>
+
+              <p class="vestimenta__nota desktop font-3-s c4">
+                <span class="font-3-s-b">Atenção:</span> Não utilizar as cores vermelho e dourado, pois são de uso exclusivo da debutante. Evitar o uso de jeans claros, camisetas, bonés e tênis esportivos.
+              </p>
             </div>
 
-            <p class="vestimenta__paragrafo font-3-xm c1" data-vestimenta-texto="elas">Vestidos, macacões sociais ou conjuntos elegantes.</p>
-            <p class="vestimenta__paragrafo font-3-xm c1" data-vestimenta-texto="eles" hidden>Calça escura (sarja ou alfaiataria), camisa e blazer (gravata é opcional).</p>
+            <div class="vestimenta__img">
+              <picture>
+                <source media="(max-width: 850px)" srcset="./img/fotos/elas-mobile.webp" data-vestimenta-source>
+                <img src="./img/fotos/elas-desktop.webp" alt="Sugestão de traje esporte fino escuro feminino com máscara" loading="lazy" decoding="async" data-vestimenta-img>
+              </picture>
+            </div>
 
-            <p class="vestimenta__nota font-3-s c4">
-              <span class="font-3-s-b">Atenção:</span> Não utilizar as cores vermelho e dourado, pois são de uso exclusivo da debutante. Evitar o uso de jeans claros, camisetas, bonés e tênis esportivos.
-            </p>
           </div>
-
-          <div class="vestimenta__img">
-            <picture>
-              <source media="(max-width: 850px)" srcset="./img/fotos/elas-mobile.webp" data-vestimenta-source>
-              <img src="./img/fotos/elas-desktop.webp" alt="Sugestão de traje esporte fino escuro feminino com máscara" loading="lazy" decoding="async" data-vestimenta-img>
-            </picture>
-          </div>
-
         </div>
+
+        <p class="vestimenta__nota mobile font-3-s c4">
+          <span class="font-3-s-b">Atenção:</span> Não utilizar as cores vermelho e dourado, pois são de uso exclusivo da debutante. Evitar o uso de jeans claros, camisetas, bonés e tênis esportivos.
+        </p>
+
       </section>
 
       <section id="onde">
@@ -148,13 +156,14 @@
 
             </div>
 
-            <a href="https://www.google.com/maps/dir/?api=1&destination=Espa%C3%A7o+Garden%2C+R.+Frederico+de+Menezes%2C+30+-+Campo+Grande%2C+Rio+de+Janeiro+-+RJ" target="_blank" rel="noopener noreferrer" class="btn">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Espa%C3%A7o+Garden%2C+R.+Frederico+de+Menezes%2C+30+-+Campo+Grande%2C+Rio+de+Janeiro+-+RJ" target="_blank" rel="noopener noreferrer" class="btn secundario">
               obter rota
             </a>
           </div>
         </div>
 
       </section>
+
     </div>
 
 

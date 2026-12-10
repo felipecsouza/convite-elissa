@@ -282,7 +282,7 @@ initScrollSuave();
 
 // ============================================== LINHA SUPERIOR DE VESTIMENTA
 function initLinhaVestimenta() {
-  const secaoVestimenta = document.querySelector("#vestimenta");
+  const secaoVestimenta = document.querySelector(".vestimenta__barra");
 
   if (!secaoVestimenta) return;
 
