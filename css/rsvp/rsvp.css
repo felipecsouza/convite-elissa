@@ -1,0 +1,127 @@
+/* ============================================== ESTADOS DO RSVP (QUANDO E FOOTER) */
+
+.hero__convidado[hidden],
+[data-abrir-rsvp][hidden],
+.rsvp__confirmado[hidden],
+.rsvp-modal__erro[hidden] {
+  display: none;
+}
+
+.rsvp__confirmado {
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: 0.875rem 1.5rem;
+  border: 1px solid var(--p1);
+  background-color: rgba(255, 255, 255, 0.03);
+  text-align: center;
+}
+
+.rsvp__btn-alterar {
+  background: none;
+  border: none;
+  padding: 0.25rem;
+  color: var(--c4);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.rsvp__btn-alterar:hover {
+  color: var(--c1);
+}
+
+/* ============================================== MODAL DE ACOMPANHANTES */
+.rsvp-modal {
+  margin: auto;
+  padding: 0;
+  max-width: 28rem;
+  width: calc(100% - 2rem);
+  border: 1px solid var(--p3);
+  background-color: var(--r5, #111111);
+  color: var(--c1);
+}
+
+.rsvp-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+.rsvp-modal__form {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  text-align: left;
+}
+
+.rsvp-modal__titulo {
+  line-height: 1.1;
+}
+
+.rsvp-modal__lista {
+  display: grid;
+  gap: 0.625rem;
+  margin-block: 0.25rem;
+}
+
+.rsvp-modal__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--p3);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.rsvp-modal__item:hover {
+  border-color: var(--p1);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.rsvp-modal__item input[type="checkbox"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--p1);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rsvp-modal__erro {
+  color: #f28b82;
+}
+
+.rsvp-modal__btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.rsvp-modal__cancelar {
+  justify-self: center;
+  background: none;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  color: var(--c4);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.rsvp-modal__cancelar:hover {
+  color: #f28b82;
+}
+
+@media (max-width: 480px) {
+  .rsvp-modal__form {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .rsvp-modal__btns {
+    grid-template-columns: 1fr;
+  }
+}

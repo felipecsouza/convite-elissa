@@ -11,6 +11,7 @@
 
   <link rel="stylesheet" href="./css/style.css">
   <script src="./js/script.js" defer></script>
+  <script src="./js/rsvp.js" defer></script>
 </head>
 
 <body>
@@ -39,8 +40,8 @@
     <section id="hero" class="hero">
       <div class="hero__container container">
         <div class="hero__mensagem">
-          <h2 class="hero__convidado font-3-xm-b c1">Olá, Estefânia!</h2>
-          <p class="hero__convite font-3-xm c6">Você está convidada para participar de um momento muito especial da minha vida.</p>
+          <h2 class="hero__convidado font-3-xm-b c1" data-rsvp-saudacao hidden></h2>
+          <p class="hero__convite font-3-xm c6" data-rsvp-convite>Você está convidado(a) para participar de um momento muito especial da minha vida.</p>
         </div>
 
         <div class="hero__img" data-parallax>
@@ -87,7 +88,14 @@
           </div>
 
           <div class="quando__btns grid">
-            <button type="button" class="btn" data-abrir-rsvp data-cta-segundo>confirme sua presença</button>
+            <button type="button" class="btn" data-abrir-rsvp data-cta-segundo hidden>confirme sua presença</button>
+
+            <div class="rsvp__confirmado" data-rsvp-confirmado hidden>
+              <p class="font-3-s c1" data-rsvp-resumo>Presença confirmada</p>
+              <button type="button" class="rsvp__btn-alterar font-3-s" data-rsvp-alterar>
+                Alterar ou cancelar
+              </button>
+            </div>
 
             <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=15+Anos+da+Elissa&dates=20270116T230000Z/20270117T040000Z&details=Celebra%C3%A7%C3%A3o+dos+15+anos+da+Elissa.&location=R.+Frederico+de+Menezes,+30+-+Campo+Grande,+RJ" target="_blank" rel="noopener noreferrer" class="btn secundario font-3-m">
               Salve na agenda
@@ -169,15 +177,49 @@
 
     <footer id="footer" class="bg-r5">
       <div class="footer__container container grid">
+
         <h2 class="footer__titulo font-1-xl c2">Elissa 15 anos</h2>
+
         <p class="footer__paragrafo font-3-xm c5">A sua presença tornará esta noite inesquecível. Espero por você.</p>
-        <button type="button" class="btn" data-abrir-rsvp data-cta-segundo>confirme sua presença</button>
+
+        <button type="button" class="btn" data-abrir-rsvp data-cta-segundo hidden>confirme sua presença</button>
+
+        <div class="rsvp__confirmado" data-rsvp-confirmado hidden>
+          <p class="font-3-s c1" data-rsvp-resumo>Presença confirmada</p>
+          <button type="button" class="rsvp__btn-alterar font-3-s" data-rsvp-alterar>
+            Alterar ou cancelar
+          </button>
+        </div>
+
       </div>
     </footer>
 
 
   </main>
 
+  <dialog id="modal-rsvp" class="rsvp-modal" aria-labelledby="modal-rsvp-titulo">
+    <form method="dialog" class="rsvp-modal__form" data-rsvp-form>
+      <h3 id="modal-rsvp-titulo" class="rsvp-modal__titulo font-2-l c1">quem vai comparecer?</h3>
+      <p class="rsvp-modal__subtitulo font-3-s c4">
+        Desmarque caso algum acompanhante não possa ir.
+      </p>
+
+      <div class="rsvp-modal__lista" data-rsvp-checkboxes></div>
+
+      <p class="rsvp-modal__erro font-3-s" data-rsvp-modal-erro hidden>
+        Selecione pelo menos uma pessoa ou clique em cancelar convite.
+      </p>
+
+      <div class="rsvp-modal__btns">
+        <button type="submit" class="btn" data-rsvp-modal-salvar>confirmar selecionados</button>
+        <button type="button" class="btn secundario" data-rsvp-modal-fechar>voltar</button>
+      </div>
+
+      <button type="button" class="rsvp-modal__cancelar font-3-s" data-rsvp-modal-cancelar>
+        Não poderei comparecer (cancelar convite)
+      </button>
+    </form>
+  </dialog>
 </body>
 
 </html>
