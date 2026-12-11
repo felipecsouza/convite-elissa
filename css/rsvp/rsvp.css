@@ -133,3 +133,70 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================== PRELOADER (TELA DE CARREGAMENTO) */
+body.carregando {
+  overflow: hidden;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-content: center;
+  padding: 1.5rem;
+  background-color: var(--r5, #111111);
+  text-align: center;
+  transition:
+    opacity 0.45s ease,
+    visibility 0.45s ease;
+}
+
+.preloader.oculto {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader__conteudo {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.preloader__titulo {
+  line-height: 1.1;
+}
+
+.preloader__barra {
+  width: 100%;
+  height: 3px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.preloader__progresso {
+  width: 0%;
+  height: 100%;
+  background-color: var(--p1);
+  border-radius: 999px;
+  animation: preloaderAvanco 3.2s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+}
+
+.preloader.concluido .preloader__progresso {
+  animation: none;
+  width: 100%;
+  transition: width 0.25s ease;
+}
+
+@keyframes preloaderAvanco {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 88%;
+  }
+}

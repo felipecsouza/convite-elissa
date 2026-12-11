@@ -35,6 +35,7 @@
 
 .hero__mensagem,
 .hero__title,
+.her0__seta,
 .hero__btn {
   grid-column: 1;
   z-index: 1;
@@ -241,7 +242,7 @@
     min-width: 0;
     max-width: 32.125rem;
     position: relative;
-    z-index: -1;
+    z-index: 0;
     margin-bottom: -7.5rem;
     margin-left: 140px;
     margin-top: 0;

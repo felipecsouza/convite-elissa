@@ -12,9 +12,39 @@
   <link rel="stylesheet" href="./css/style.css">
   <script src="./js/script.js" defer></script>
   <script src="./js/rsvp.js" defer></script>
+
+  <noscript>
+    <style>
+      body.carregando {
+        overflow: auto;
+      }
+
+      #preloader {
+        display: none;
+      }
+    </style>
+  </noscript>
 </head>
 
-<body>
+<body class="carregando">
+
+  <div id="preloader" class="preloader" role="status" aria-live="polite">
+    <div class="preloader__conteudo">
+      <span class="preloader__titulo font-1-xl c2">Elissa 15 anos</span>
+      <div class="preloader__barra" aria-hidden="true">
+        <div class="preloader__progresso"></div>
+      </div>
+      <p class="preloader__texto font-3-s c4">Preparando seu convite...</p>
+    </div>
+  </div>
+
+  <script>
+    setTimeout(function () {
+      document.body.classList.remove("carregando");
+      var p = document.getElementById("preloader");
+      if (p) p.classList.add("oculto");
+    }, 16000);
+  </script>
 
   <main>
 
@@ -147,7 +177,7 @@
 
         <div class="onde__container container grid">
           <div class="onde__mapa-google">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d918.976387437669!2d-43.5858789766467!3d-22.879947198662133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9be3bc303174d7%3A0xc7795f59e476efdb!2sEspa%C3%A7o%20Garden!5e0!3m2!1spt-BR!2sbr!4v1796824754465!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <iframe title="Mapa de localização do salão de festas Espaço Garden" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d918.976387437669!2d-43.5858789766467!3d-22.879947198662133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9be3bc303174d7%3A0xc7795f59e476efdb!2sEspa%C3%A7o%20Garden!5e0!3m2!1spt-BR!2sbr!4v1796824754465!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
 
           <div class="onde__endereco bg-r5">

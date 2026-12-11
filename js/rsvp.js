@@ -8,7 +8,8 @@ function initRSVP() {
   const tokenBruto = new URLSearchParams(window.location.search).get("c");
   const token = tokenBruto ? tokenBruto.trim().toLowerCase() : "";
 
-  // Elementos do Hero
+  // Elementos do Preloader e Hero
+  const preloader = document.querySelector("#preloader");
   const elSaudacao = document.querySelector("[data-rsvp-saudacao]");
   const elConviteTexto =
     document.querySelector("[data-rsvp-convite]") ||
@@ -32,7 +33,25 @@ function initRSVP() {
     "[data-rsvp-modal-cancelar]",
   );
 
-  if (!listaBtnsAbrir.length || !modal) return;
+  function esconderPreloader(imediato = false) {
+    if (!preloader) return;
+    document.body.classList.remove("carregando");
+
+    if (imediato) {
+      preloader.classList.add("oculto");
+      return;
+    }
+
+    preloader.classList.add("concluido");
+    setTimeout(() => {
+      preloader.classList.add("oculto");
+    }, 300);
+  }
+
+  if (!listaBtnsAbrir.length || !modal) {
+    esconderPreloader(true);
+    return;
+  }
 
   let convidadoAtual = null;
   let requisicaoEmAndamento = false;
@@ -87,12 +106,13 @@ function initRSVP() {
     }
   }
 
-  // Acesso sem ?c=token: esconde o CTA e exibe a orientação no Hero imediatamente
+  // Acesso sem ?c=token: esconde o CTA, exibe a orientação no Hero e libera a tela na hora
   if (!token) {
     listaBtnsAbrir.forEach((btn) => (btn.hidden = true));
     avisarNoHero(
       "Para confirmar sua presença, acesse o link exclusivo enviado no seu WhatsApp.",
     );
+    esconderPreloader(true);
     return;
   }
 
@@ -129,6 +149,7 @@ function initRSVP() {
       );
     } finally {
       requisicaoEmAndamento = false;
+      esconderPreloader();
     }
   }
 
