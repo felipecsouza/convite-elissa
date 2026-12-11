@@ -342,6 +342,14 @@ function initVestimenta() {
   };
 
   let generoAtivo = "elas";
+  let aoCarregarFoto = null;
+
+  const revelarFoto = () => {
+    imgDesktop.style.opacity = "";
+    imgDesktop.classList.remove("revelar-foto");
+    void imgDesktop.offsetWidth;
+    imgDesktop.classList.add("revelar-foto");
+  };
 
   botoes.forEach((botao) => {
     botao.addEventListener("click", () => {
@@ -360,14 +368,28 @@ function initVestimenta() {
         texto.hidden = texto.dataset.vestimentaTexto !== genero;
       });
 
+      if (aoCarregarFoto) {
+        imgDesktop.removeEventListener("load", aoCarregarFoto);
+        imgDesktop.removeEventListener("error", aoCarregarFoto);
+      }
+
+      aoCarregarFoto = () => {
+        imgDesktop.removeEventListener("load", aoCarregarFoto);
+        imgDesktop.removeEventListener("error", aoCarregarFoto);
+        aoCarregarFoto = null;
+        revelarFoto();
+      };
+
+      imgDesktop.style.opacity = "0";
+      imgDesktop.addEventListener("load", aoCarregarFoto);
+      imgDesktop.addEventListener("error", aoCarregarFoto);
+
       sourceMobile.srcset = dados[genero].mobile;
       imgDesktop.src = dados[genero].desktop;
       imgDesktop.alt = dados[genero].alt;
     });
   });
 }
-
-initVestimenta();
 
 // ============================================== CONTAGEM REGRESSIVA
 function initContador() {

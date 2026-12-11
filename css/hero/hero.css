@@ -185,7 +185,7 @@
   width: 75rem;
   min-width: 45rem;
   height: auto;
-  margin-top: -80px;
+  margin-top: -5rem;
 }
 
 /* ================= RESPONSIVO ================= */
@@ -233,17 +233,13 @@
     margin-bottom: 0.75rem;
   }
 
-  .hero__img {
-    margin-bottom: 1rem;
-  }
-
   .hero__img img {
     /* width: 100%; */
     min-width: 0;
     max-width: 32.125rem;
     position: relative;
     z-index: 0;
-    margin-bottom: -7.5rem;
+    margin-bottom: -140px;
     margin-left: 140px;
     margin-top: 0;
   }
