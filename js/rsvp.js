@@ -91,7 +91,7 @@ function initRSVP() {
   if (!token) {
     listaBtnsAbrir.forEach((btn) => (btn.hidden = true));
     avisarNoHero(
-      "Para confirmar sua presença, acesse através do link exclusivo enviado no seu WhatsApp.",
+      "Para confirmar sua presença, acesse o link exclusivo enviado no seu WhatsApp.",
     );
     return;
   }
@@ -111,7 +111,7 @@ function initRSVP() {
       if (!dados || !dados.ok || !dados.convidado) {
         listaBtnsAbrir.forEach((btn) => (btn.hidden = true));
         avisarNoHero(
-          "Convite não localizado. Confira se abriu o link completo enviado no WhatsApp.",
+          "Convite não localizado. Acesse clicando no link exclusivo enviado no WhatsApp.",
         );
         return;
       }
@@ -156,8 +156,8 @@ function initRSVP() {
 
       const textoResumo =
         confirmados.length > 1
-          ? `Presença confirmada (${confirmados.length}): ${confirmados.join(", ")}.`
-          : `Presença confirmada: ${confirmados[0] || nome_principal}.`;
+          ? `Presença confirmada (${confirmados.length}):\n${confirmados.join(", ")}`
+          : `Presença confirmada:\n${confirmados[0] || nome_principal}`;
 
       listaResumo.forEach((el) => (el.textContent = textoResumo));
       return;
@@ -196,9 +196,11 @@ function initRSVP() {
     resetarBotaoCancelar();
     elCheckboxes.innerHTML = "";
 
+    const temListaConfirmados =
+      statusAtual === "confirmado" && confirmados.length > 0;
+
     todos.forEach((pessoa) => {
-      const marcado =
-        statusAtual === "confirmado" ? confirmados.includes(pessoa) : true;
+      const marcado = temListaConfirmados ? confirmados.includes(pessoa) : true;
 
       const label = document.createElement("label");
       label.className = "rsvp-modal__item font-3-s";
@@ -262,12 +264,13 @@ function initRSVP() {
       if (modal.open) modal.close();
       renderizarEstado();
     } catch (erro) {
-      restaurarBotoesPrincipais();
       if (modal.open && elModalErro) {
+        renderizarEstado();
         elModalErro.textContent =
           "Erro de conexão ao salvar. Verifique sua internet e tente novamente.";
         elModalErro.hidden = false;
       } else {
+        restaurarBotoesPrincipais();
         avisarNoHero(
           "Erro de conexão ao salvar sua resposta. Tente novamente.",
           true,
