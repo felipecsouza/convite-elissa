@@ -206,21 +206,17 @@
 }
 
 /* ========================== FADE IN NAS IMGS */
-.vestimenta__img img.revelar-foto {
-  animation: revelarFotoVestimenta 0.6s ease-in-out;
+.vestimenta__img img {
+  transition: opacity 0.6s ease-in-out 0.15s;
 }
 
-@keyframes revelarFotoVestimenta {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.vestimenta__img img.ocultando-foto {
+  opacity: 0;
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vestimenta__img img.revelar-foto {
-    animation: none;
+  .vestimenta__img img {
+    transition: none;
   }
 }

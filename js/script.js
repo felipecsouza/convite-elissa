@@ -342,14 +342,7 @@ function initVestimenta() {
   };
 
   let generoAtivo = "elas";
-  let aoCarregarFoto = null;
-
-  const revelarFoto = () => {
-    imgDesktop.style.opacity = "";
-    imgDesktop.classList.remove("revelar-foto");
-    void imgDesktop.offsetWidth;
-    imgDesktop.classList.add("revelar-foto");
-  };
+  let trocaAtual = 0;
 
   botoes.forEach((botao) => {
     botao.addEventListener("click", () => {
@@ -357,6 +350,7 @@ function initVestimenta() {
       if (!dados[genero] || genero === generoAtivo) return;
 
       generoAtivo = genero;
+      const idTroca = ++trocaAtual;
 
       botoes.forEach((btn) => {
         const ativo = btn.dataset.vestimentaBtn === genero;
@@ -368,28 +362,35 @@ function initVestimenta() {
         texto.hidden = texto.dataset.vestimentaTexto !== genero;
       });
 
-      if (aoCarregarFoto) {
-        imgDesktop.removeEventListener("load", aoCarregarFoto);
-        imgDesktop.removeEventListener("error", aoCarregarFoto);
-      }
-
-      aoCarregarFoto = () => {
-        imgDesktop.removeEventListener("load", aoCarregarFoto);
-        imgDesktop.removeEventListener("error", aoCarregarFoto);
-        aoCarregarFoto = null;
-        revelarFoto();
-      };
-
-      imgDesktop.style.opacity = "0";
-      imgDesktop.addEventListener("load", aoCarregarFoto);
-      imgDesktop.addEventListener("error", aoCarregarFoto);
+      imgDesktop.classList.add("ocultando-foto");
+      void imgDesktop.offsetWidth;
 
       sourceMobile.srcset = dados[genero].mobile;
       imgDesktop.src = dados[genero].desktop;
       imgDesktop.alt = dados[genero].alt;
+
+      const mostrarNovaFoto = () => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (idTroca !== trocaAtual) return;
+            imgDesktop.classList.remove("ocultando-foto");
+          });
+        });
+      };
+
+      if (typeof imgDesktop.decode === "function") {
+        imgDesktop.decode().then(mostrarNovaFoto, mostrarNovaFoto);
+      } else if (imgDesktop.complete) {
+        mostrarNovaFoto();
+      } else {
+        imgDesktop.addEventListener("load", mostrarNovaFoto, { once: true });
+        imgDesktop.addEventListener("error", mostrarNovaFoto, { once: true });
+      }
     });
   });
 }
+
+initVestimenta();
 
 // ============================================== CONTAGEM REGRESSIVA
 function initContador() {
