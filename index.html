@@ -5,7 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elissa - 15 Anos</title>
+
   <meta name="description" content="Convite exclusivo para a celebração de 15 anos da Elissa.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Imperial+Script&family=Montserrat:wght@400;700&display=swap">
@@ -23,10 +25,9 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="./css/style.css?v=2">
-  <link rel="stylesheet" href="./css/rsvp/rsvp.css">
-  <script src="./js/script.js" defer></script>
-  <script src="./js/rsvp.js" defer></script>
+  <link rel="stylesheet" href="./css/style.min.css">
+  <script src="./js/script.min.js" defer></script>
+  <script src="./js/rsvp.min.js" defer></script>
 
 
 </head>
@@ -44,11 +45,22 @@
   </div>
 
   <script>
-    setTimeout(function () {
-      document.body.classList.remove("carregando");
+    (function () {
       var p = document.getElementById("preloader");
-      if (p) p.classList.add("oculto");
-    }, 16000);
+      var liberarTexto = function () {
+        if (p) p.classList.add("fontes-prontas");
+      };
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(liberarTexto);
+      }
+      setTimeout(liberarTexto, 400);
+
+      setTimeout(function () {
+        document.body.classList.remove("carregando");
+        if (p) p.classList.add("oculto");
+      }, 16000);
+    })();
   </script>
 
   <main>

@@ -168,6 +168,27 @@ html.com-token .preloader.oculto {
   justify-items: center;
   gap: 1.25rem;
   width: 100%;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.preloader__conteudo {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.preloader.fontes-prontas .preloader__conteudo {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader__conteudo {
+    transition: none;
+  }
 }
 
 .preloader__titulo {
