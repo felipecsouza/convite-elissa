@@ -135,11 +135,15 @@
 }
 
 /* ============================================== PRELOADER (TELA DE CARREGAMENTO) */
-body.carregando {
+.preloader {
+  display: none;
+}
+
+html.com-token body.carregando {
   overflow: hidden;
 }
 
-.preloader {
+html.com-token .preloader {
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -153,7 +157,7 @@ body.carregando {
     visibility 0.45s ease;
 }
 
-.preloader.oculto {
+html.com-token .preloader.oculto {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
