@@ -413,14 +413,14 @@ function initContador() {
     minutos: {
       valor: contador.querySelector("[data-minutos]"),
       texto: contador.querySelector("[data-minutos-texto]"),
-      singular: "minuto",
-      plural: "minutos",
+      singular: "min",
+      plural: "min",
     },
     segundos: {
       valor: contador.querySelector("[data-segundos]"),
       texto: contador.querySelector("[data-segundos-texto]"),
-      singular: "segundo",
-      plural: "segundos",
+      singular: "seg",
+      plural: "seg",
     },
   };
 
