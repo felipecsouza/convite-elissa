@@ -17,28 +17,24 @@ header .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 2rem;
-  padding-top: 2rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
 }
 
-header .container > a {
+header .header__cta {
+  padding: 0.875rem 1.75rem;
+  font-size: 0.875rem;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition:
+    opacity 0.25s ease,
+    background-color 0.3s ease,
+    transform 0.3s ease;
 }
 
-header.mostrar-marca .container > a {
+header.mostrar-cta .header__cta {
   opacity: 1;
   pointer-events: auto;
-}
-
-header .container > a:focus-visible {
-  outline: 1px solid var(--c4);
-  outline-offset: 6px;
-}
-
-header .font-1-l {
-  font-size: clamp(2rem, 1.55rem + 1.94vw, 3rem);
 }
 
 .nav-principal__btn {
@@ -51,7 +47,7 @@ header .font-1-l {
 }
 
 .nav-principal a {
-  padding: 2rem 0;
+  padding: 1.25rem 0;
   transition: color 0.3s ease;
 }
 
@@ -66,6 +62,12 @@ header .font-1-l {
   header .container {
     padding-top: 0;
     padding-bottom: 0;
+  }
+
+  header .header__cta {
+    width: auto;
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
   }
 
   .nav-principal__btn {

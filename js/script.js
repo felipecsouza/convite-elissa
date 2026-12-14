@@ -23,41 +23,6 @@ if (nav && btnMenu) {
   });
 }
 
-// ============================================== SETA DA HERO (REVEAL + VISIBILIDADE)
-function initSetaHero() {
-  const setaHero = document.querySelector("[data-hero-seta]");
-  const ctaQuando = document.querySelector("#quando [data-abrir-rsvp]");
-
-  if (!setaHero) return;
-
-  const iniciarAnimacao = () => {
-    setTimeout(() => {
-      setaHero.classList.add("animar");
-    }, 800);
-  };
-
-  if (document.readyState === "complete") {
-    iniciarAnimacao();
-  } else {
-    window.addEventListener("load", iniciarAnimacao, { once: true });
-  }
-
-  if (!ctaQuando) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        setaHero.classList.toggle("seta-oculta", entry.isIntersecting);
-      });
-    },
-    { threshold: 0.2 },
-  );
-
-  observer.observe(ctaQuando);
-}
-
-initSetaHero();
-
 // ============================================== PARALLAX DA HERO
 function initParallax() {
   const hero = document.querySelector(".hero");
@@ -169,25 +134,44 @@ function initHeaderScroll() {
 
 initHeaderScroll();
 
-// ============================================== MARCA NO HEADER APÓS O H1
-function initMarcaHeader() {
+// ============================================== CTA NO HEADER (HERO E FOOTER)
+function initCtaHeader() {
   const header = document.querySelector("header");
-  const tituloHero = document.querySelector(".hero__title");
+  const ctaHero = document.querySelector(".hero__btn");
+  const ctaFooter = document.querySelector("#footer .btn");
+  const ctaHeader = header ? header.querySelector("[data-header-cta]") : null;
 
-  if (!header || !tituloHero) return;
+  if (!header || !ctaHero || !ctaHeader) return;
 
-  const marcaHeader = header.querySelector(".container > a");
+  let ctaDesabilitado = false;
 
-  const observer = new IntersectionObserver(
+  const atualizarEstadoCta = () => {
+    const visivel = header.classList.contains("mostrar-cta");
+
+    ctaHeader.classList.toggle("desabilitado", ctaDesabilitado);
+    ctaHeader.setAttribute("aria-hidden", String(!visivel));
+    ctaHeader.setAttribute("aria-disabled", String(ctaDesabilitado));
+    ctaHeader.inert = !visivel;
+
+    if (ctaDesabilitado) {
+      ctaHeader.setAttribute("tabindex", "-1");
+    } else {
+      ctaHeader.removeAttribute("tabindex");
+    }
+  };
+
+  ctaHeader.addEventListener("click", (event) => {
+    if (ctaDesabilitado) {
+      event.preventDefault();
+    }
+  });
+
+  const observerHero = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        const h1SaindoDaTela = !entry.isIntersecting;
-        header.classList.toggle("mostrar-marca", h1SaindoDaTela);
-
-        if (marcaHeader) {
-          marcaHeader.setAttribute("aria-hidden", String(!h1SaindoDaTela));
-          marcaHeader.inert = !h1SaindoDaTela;
-        }
+        const ctaSaindoDaTela = !entry.isIntersecting;
+        header.classList.toggle("mostrar-cta", ctaSaindoDaTela);
+        atualizarEstadoCta();
       });
     },
     {
@@ -196,10 +180,26 @@ function initMarcaHeader() {
     },
   );
 
-  observer.observe(tituloHero);
+  observerHero.observe(ctaHero);
+
+  if (ctaFooter) {
+    const observerFooter = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          ctaDesabilitado = entry.isIntersecting;
+          atualizarEstadoCta();
+        });
+      },
+      {
+        threshold: 0.1,
+      },
+    );
+
+    observerFooter.observe(ctaFooter);
+  }
 }
 
-initMarcaHeader();
+initCtaHeader();
 
 // ============================================== SCROLL SUAVE NOS LINKS INTERNOS
 function initScrollSuave() {

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel de Convidados — 15 Anos Elissa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/painel/painel.css">
+</head>
+
+<body>
+
+  <!-- TELA DE LOGIN -->
+  <main id="tela-login" class="login-wrapper">
+    <form id="form-login" class="card-glass login-card">
+      <span class="badge-ouro">Gestão de Convidados</span>
+      <h1>Elissa XV</h1>
+      <p>Digite a senha de acesso para gerenciar a lista e acompanhar as confirmações.</p>
+      <div class="campo">
+        <label for="input-senha">Senha de acesso</label>
+        <input type="password" id="input-senha" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+      <p id="erro-login" class="msg-erro" hidden></p>
+      <button type="submit" id="btn-entrar" class="btn btn-primario btn-full">Entrar no Painel</button>
+    </form>
+  </main>
+
+  <!-- DASHBOARD PRINCIPAL -->
+  <div id="app-painel" class="painel-layout" hidden>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div>
+          <span class="badge-ouro">Painel Oficial</span>
+          <h1>Convidados — Elissa XV</h1>
+        </div>
+        <div class="topbar__acoes">
+          <button type="button" id="btn-config" class="btn btn-secundario">Mensagem WhatsApp</button>
+          <button type="button" id="btn-novo" class="btn btn-primario">+ Novo Convidado</button>
+          <button type="button" id="btn-sair" class="btn btn-ghost" title="Sair">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container painel-conteudo">
+      <!-- KPIS -->
+      <section class="kpis-grid" aria-label="Resumo de convidados">
+        <article class="card-glass kpi-card">
+          <span class="kpi-label">Total Convidados</span>
+          <strong id="kpi-total" class="kpi-valor">0</strong>
+          <small id="kpi-familias" class="kpi-sub">0 convites gerados</small>
+        </article>
+        <article class="card-glass kpi-card kpi-confirmado">
+          <span class="kpi-label">Confirmados</span>
+          <strong id="kpi-confirmados" class="kpi-valor">0</strong>
+          <small id="kpi-taxa" class="kpi-sub">0% do total</small>
+        </article>
+        <article class="card-glass kpi-card kpi-pendente">
+          <span class="kpi-label">Aguardando Resposta</span>
+          <strong id="kpi-pendentes" class="kpi-valor">0</strong>
+          <small class="kpi-sub">Status pendente</small>
+        </article>
+        <article class="card-glass kpi-card kpi-cancelado">
+          <span class="kpi-label">Não Vão</span>
+          <strong id="kpi-cancelados" class="kpi-valor">0</strong>
+          <small class="kpi-sub">Recusados</small>
+        </article>
+      </section>
+
+      <!-- FILTROS E BUSCA -->
+      <section class="card-glass filtros-barra">
+        <input type="search" id="input-busca" class="input-busca" placeholder="Buscar por nome do convidado ou acompanhante...">
+        <div class="filtros-pills" role="group" aria-label="Filtrar por status">
+          <button type="button" class="pill ativo" data-filtro="todos">Todos</button>
+          <button type="button" class="pill" data-filtro="Confirmado">Confirmados</button>
+          <button type="button" class="pill" data-filtro="Pendente">Pendentes</button>
+          <button type="button" class="pill" data-filtro="Cancelado">Cancelados</button>
+          <button type="button" class="pill" data-filtro="nao_enviados">Não enviados</button>
+        </div>
+      </section>
+
+      <!-- LISTA DE CONVIDADOS -->
+      <section id="lista-convidados" class="convidados-lista" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- MODAL ADICIONAR / EDITAR CONVIDADO -->
+  <dialog id="modal-convidado" class="modal">
+    <form id="form-convidado" class="modal-box" method="dialog">
+      <div class="modal-header">
+        <h2 id="modal-titulo">Novo Convidado</h2>
+        <button type="button" class="btn-fechar" data-fechar-modal>×</button>
+      </div>
+
+      <input type="hidden" id="campo-token">
+
+      <div class="campo">
+        <label for="campo-nome">Nome principal *</label>
+        <input type="text" id="campo-nome" placeholder="Ex: Tia Mariana" required>
+      </div>
+
+      <div class="campo">
+        <label for="campo-whatsapp">WhatsApp (com DDD)</label>
+        <input type="tel" id="campo-whatsapp" placeholder="Ex: 21999998888">
+      </div>
+
+      <div class="campo">
+        <label for="campo-acompanhantes">Acompanhantes (separados por vírgula)</label>
+        <input type="text" id="campo-acompanhantes" placeholder="Ex: Carlos, Pedro, Sofia">
+        <small class="dica">Deixe vazio se o convite for individual.</small>
+      </div>
+
+      <div class="campo-duplo">
+        <div class="campo">
+          <label for="campo-status">Status</label>
+          <select id="campo-status">
+            <option value="Pendente">Pendente</option>
+            <option value="Confirmado">Confirmado</option>
+            <option value="Cancelado">Cancelado</option>
+          </select>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="campo-enviado">
+          <span>Convite já enviado</span>
+        </label>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-fechar-modal>Cancelar</button>
+        <button type="submit" id="btn-salvar-convidado" class="btn btn-primario">Salvar Convidado</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL CONFIGURAÇÃO DE MENSAGEM -->
+  <dialog id="modal-config" class="modal">
+    <form id="form-config" class="modal-box" method="dialog">
+      <div class="modal-header">
+        <h2>Mensagem Padrão do WhatsApp</h2>
+        <button type="button" class="btn-fechar" data-fechar-modal>×</button>
+      </div>
+
+      <div class="campo">
+        <label for="campo-url-base">Link base do convite</label>
+        <input type="url" id="campo-url-base" required>
+      </div>
+
+      <div class="campo">
+        <label for="campo-mensagem">Texto da mensagem</label>
+        <textarea id="campo-mensagem" rows="4" required></textarea>
+        <small class="dica">Use <strong>{nome}</strong> para o nome do convidado e <strong>{link}</strong> para o convite exclusivo.</small>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-fechar-modal>Cancelar</button>
+        <button type="submit" id="btn-salvar-config" class="btn btn-primario">Salvar Modelo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/painel.js"></script>
+</body>
+
+</html>

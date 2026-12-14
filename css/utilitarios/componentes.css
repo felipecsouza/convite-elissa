@@ -16,6 +16,7 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
+  border-radius: 0.3125rem;
   transition:
     background-color 0.3s ease,
     border-color 0.3s ease,
@@ -24,10 +25,17 @@
     transform 0.3s ease;
 }
 
-.btn.cta-oculto {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+header.mostrar-cta .header__cta {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+header.mostrar-cta .header__cta.desabilitado,
+header.mostrar-cta .header__cta.desabilitado:hover {
+  background-color: var(--c4);
+  color: var(--c6);
+  cursor: not-allowed;
+  transform: none;
 }
 
 .btn img {
